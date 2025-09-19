@@ -16,13 +16,15 @@ provider "kubernetes" {
 variable "node_code" {
   type        = string
   description = "Code Node.js inline. Change ce contenu pour passer de V1 à V2."
-  default     = <<-EOT
-    const http = require('http');
-    http.createServer((req,res)=>{
-      if (req.url === '/') res.end('<h1>Node.js V1</h1>');
-      else { res.statusCode = 404; res.end('Not Found'); }
-    }).listen(8080);
-  EOT
+  default = <<-EOT
+  const http = require('http');
+  http.createServer((req,res)=>{
+    if (req.url === '/') res.end('<h1>Node.js V2</h1>');
+    else if (req.url === '/about') res.end('<p>About Node.js V2</p>');
+    else { res.statusCode = 404; res.end('Not Found'); }
+  }).listen(8080);
+EOT
+
 }
 
 # ---------- ConfigMap avec server.js ----------
